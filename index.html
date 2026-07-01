@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- skill:chrome -->
+<style>
+/* Credit line — bottom-right */
+.design-ui-credit {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  font: 11px/1 system-ui, sans-serif;
+  color: rgba(128,128,128,0.5);
+  pointer-events: none;
+  z-index: 2147483647;
+  transition: opacity 0.4s ease;
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+
+/* Hide chrome on touch devices */
+@media (hover: none) {
+  .design-ui-credit { display: none; }
+}
+
+/* Print fixes */
+@media print {
+  * {
+    transition: none !important;
+    animation: none !important;
+    box-shadow: none !important;
+  }
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .design-ui-credit { display: none !important; }
+}
+
+</style>
+<script>
+(function () {
+    // Design-ui pages are single compositions, so the whole body is editable.
+    function markEditable() {
+        document.body.classList.add('artifact-editable');
+    }
+
+    // Credit badge with idle-fade. Hover devices only.
+    function initChromeUI() {
+        if (!matchMedia('(hover: hover)').matches) return;
+
+        var credit = document.createElement('div');
+        credit.className = 'design-ui-credit';
+        credit.setAttribute('aria-hidden', 'true');
+        credit.innerHTML = '\u{1F49C} by ClickUp Brain';
+        document.body.appendChild(credit);
+
+        var timer = null;
+        var fade = function (out) { credit.style.opacity = out ? '0' : ''; };
+        fade(true);
+        var show = function () {
+            fade(false);
+            clearTimeout(timer);
+            timer = setTimeout(function () { fade(true); }, 3000);
+        };
+        document.addEventListener('mousemove', show);
+        show();
+    }
+
+    function init() {
+        markEditable();
+        initChromeUI();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+
+</script>
+<!-- /skill:chrome -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> PUB Battle! Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}:root{--bg:oklch(12% 0.02 280);--surface:oklch(18% 0.015 280);--surface-2:oklch(22% 0.015 280);--text:oklch(92% 0.01 280);--text-dim:oklch(65% 0.01 280);--primary:oklch(65% 0.25 25);--primary-glow:oklch(65% 0.25 25/0.3);--gold:oklch(80% 0.18 85);--correct:oklch(72% 0.2 155);--wrong:oklch(62% 0.22 25);--option-a:oklch(62% 0.22 350);--option-b:oklch(58% 0.2 250);--option-c:oklch(68% 0.2 85);--option-d:oklch(60% 0.2 155);--ease-out:cubic-bezier(0.22,1,0.36,1)}body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;overflow-x:hidden;line-height:1.5}.screen{display:none;min-height:100dvh;padding:24px}.screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}.logo{font-size:clamp(2.2rem,7vw,3.5rem);font-weight:900;letter-spacing:-0.03em;background:linear-gradient(135deg,var(--primary),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-align:center}.logo-sub{font-family:'Space Grotesk',sans-serif;font-size:0.9rem;color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;text-align:center}.menu-buttons{display:flex;flex-direction:column;gap:14px;width:100%;max-width:320px}.btn{border:none;font-family:inherit;font-size:1.1rem;font-weight:700;padding:16px 32px;border-radius:14px;cursor:pointer;transition:all 200ms var(--ease-out);text-align:center}.btn-primary{background:var(--primary);color:oklch(98% 0.01 25)}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 24px var(--primary-glow)}.btn-secondary{background:var(--surface);color:var(--text);border:2px solid oklch(30% 0.01 280)}.btn-secondary:hover{border-color:var(--primary);transform:translateY(-2px)}.btn:disabled{opacity:0.4;cursor:not-allowed;transform:none!important;box-shadow:none!important}.input-group{width:100%;max-width:320px}.input-group label{display:block;font-size:0.85rem;color:var(--text-dim);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em}.input-group input{width:100%;padding:14px 18px;border:2px solid oklch(30% 0.01 280);border-radius:12px;background:var(--surface);color:var(--text);font-family:inherit;font-size:1.1rem;transition:border-color 200ms}.input-group input:focus{outline:none;border-color:var(--primary)}.code-input{text-align:center;font-size:1.8rem!important;font-weight:800;letter-spacing:0.3em;text-transform:uppercase;font-family:'Space Grotesk',sans-serif!important}.chars-label{font-weight:600;margin-bottom:12px;display:block;font-size:0.85rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.06em;width:100%;max-width:480px;text-align:left;margin-top:8px}.chars-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;max-width:480px}.char-option{background:var(--surface-2);border:2px solid transparent;border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;transition:all 200ms var(--ease-out)}.char-option:hover{border-color:oklch(50% 0.01 280);transform:translateY(-2px)}.char-option.selected{border-color:var(--primary);background:oklch(25% 0.03 25)}.char-option.taken{opacity:0.3;pointer-events:none}.char-avatar{width:52px;height:52px;border-radius:50%;margin:0 auto;overflow:hidden;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:1.6rem}.char-avatar img{width:100%;height:100%;object-fit:cover;display:block}.player-avatar{width:36px;height:36px;border-radius:50%;overflow:hidden;background:var(--bg);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem}.player-avatar img{width:100%;height:100%;object-fit:cover;display:block}.player-avatar-lg{width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--bg);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.8rem}.player-avatar-lg img{width:100%;height:100%;object-fit:cover;display:block}.sc-avatar{width:24px;height:24px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:0.8rem;background:var(--bg)}.sc-avatar img{width:100%;height:100%;object-fit:cover;display:block}.room-code-display{font-family:'Space Grotesk',sans-serif;font-size:3rem;font-weight:700;letter-spacing:0.2em;color:var(--gold);background:var(--surface);padding:16px 32px;border-radius:16px;text-align:center}.room-code-label{font-size:0.85rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.06em}.players-list{width:100%;max-width:400px;display:flex;flex-direction:column;gap:8px}.player-row{display:flex;align-items:center;gap:12px;background:var(--surface);padding:12px 18px;border-radius:12px;animation:fadeUp 300ms var(--ease-out)}.player-row .pr-name{font-weight:600;flex:1}.player-row .pr-host{font-size:0.75rem;background:var(--gold);color:oklch(15% 0.02 85);padding:2px 8px;border-radius:6px;font-weight:700}.waiting-text{color:var(--text-dim);font-size:0.9rem;animation:pulse 2s infinite}#game{justify-content:flex-start;padding:16px;gap:0}.game-header{width:100%;max-width:900px;display:flex;align-items:center;justify-content:space-between;padding:12px 0;margin-bottom:8px}.question-counter{font-family:'Space Grotesk',sans-serif;font-size:0.85rem;color:var(--text-dim);font-weight:700}.question-source{font-size:0.75rem;color:var(--gold);font-weight:600;margin-top:2px}.scores-bar{display:flex;gap:6px;flex-wrap:wrap}.score-chip{display:flex;align-items:center;gap:4px;background:var(--surface);padding:3px 8px 3px 3px;border-radius:20px;font-size:0.8rem;font-weight:700}.score-chip .sc-pts{color:var(--gold);font-family:'Space Grotesk',sans-serif}.timer-bar{width:100%;max-width:900px;height:6px;background:var(--surface);border-radius:3px;margin-bottom:20px;overflow:hidden}.timer-fill{height:100%;background:var(--gold);border-radius:3px;width:100%;transition:width 1s linear}.timer-fill.danger{background:var(--wrong)}.question-card{width:100%;max-width:900px;background:var(--surface);border-radius:20px;padding:clamp(20px,4vw,36px);margin-bottom:20px}.question-text{font-size:clamp(1rem,2.5vw,1.3rem);font-weight:700;line-height:1.4}.options-grid{width:100%;max-width:900px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.option-btn{padding:16px 20px;border-radius:14px;border:none;font-family:inherit;font-size:1rem;font-weight:600;color:oklch(98% 0.01 280);cursor:pointer;text-align:left;transition:all 150ms var(--ease-out);line-height:1.4}.option-btn:nth-child(1){background:var(--option-a)}.option-btn:nth-child(2){background:var(--option-b)}.option-btn:nth-child(3){background:var(--option-c);color:oklch(15% 0.02 85)}.option-btn:nth-child(4){background:var(--option-d)}.option-btn:hover{transform:scale(1.02);filter:brightness(1.1)}.option-btn.disabled{pointer-events:none;opacity:0.5}.option-btn.correct{background:var(--correct)!important;color:oklch(98% 0.01 155)!important;transform:scale(1.03);opacity:1!important}.option-btn.wrong{background:var(--wrong)!important;opacity:0.7!important}.option-btn.mine{box-shadow:0 0 0 3px oklch(90% 0.01 280)}.answered-badge{margin-top:16px;font-size:1rem;color:var(--gold);font-weight:700;width:100%;max-width:900px;text-align:center}#results{gap:20px}.result-emoji{font-size:3.5rem;animation:bounce 600ms var(--ease-out)}.result-q{font-size:0.9rem;color:var(--text-dim);max-width:500px;text-align:center}.result-correct{color:var(--correct);font-weight:700;font-size:1rem;margin-top:4px;text-align:center;max-width:500px}.leaderboard{width:100%;max-width:440px;display:flex;flex-direction:column;gap:8px}.lb-row{display:flex;align-items:center;gap:12px;background:var(--surface);padding:12px 18px;border-radius:12px}.lb-row:first-child{background:oklch(22% 0.03 85);border:2px solid var(--gold)}.lb-row .lb-rank{font-weight:900;width:28px;font-size:1.2rem}.lb-row:first-child .lb-rank{color:var(--gold)}.lb-row .lb-name{font-weight:600;flex:1}.lb-row .lb-pts{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--gold)}.lb-row .lb-delta{font-size:0.8rem;color:var(--correct);margin-left:4px}#final{gap:28px}.crown{font-size:4.5rem;animation:bounce 800ms var(--ease-out)}.final-title{font-size:2rem;font-weight:900;color:var(--gold)}.final-winner{font-size:1.2rem;font-weight:600;display:flex;align-items:center;gap:12px;justify-content:center}@keyframes bounce{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}@media(max-width:600px){.options-grid{grid-template-columns:1fr}.chars-grid{grid-template-columns:repeat(5,1fr)}.scores-bar{justify-content:center}}
+</style>
+</head>
+<body>
+<div id="menu" class="screen active"><div class="logo">PUB Battle!</div><div class="logo-sub">Quiz Online Multijugador</div><div class="menu-buttons"><button class="btn btn-primary" onclick="showCreate()">Crear Sala</button><button class="btn btn-secondary" onclick="showJoin()">Unirme a Sala</button></div></div>
+<div id="create" class="screen"><div class="logo" style="font-size:2rem">Crear Sala</div><div class="input-group"><label>Tu nombre</label><input id="hostName" maxlength="12" placeholder="Ej: Gabi" autocomplete="off"></div><span class="chars-label">Elegí tu avatar</span><div class="chars-grid" id="hostChars"></div><button class="btn btn-primary" onclick="createRoom()">Crear Sala</button><button class="btn btn-secondary" onclick="showScreen('menu')" style="max-width:320px;width:100%">Volver</button></div>
+<div id="join" class="screen"><div class="logo" style="font-size:2rem">Unirme</div><div class="input-group"><label>Código de sala</label><input id="joinCode" class="code-input" maxlength="4" placeholder="ABCD" autocomplete="off"></div><div class="input-group"><label>Tu nombre</label><input id="joinName" maxlength="12" placeholder="Ej: Luna" autocomplete="off"></div><span class="chars-label">Elegí tu avatar</span><div class="chars-grid" id="joinChars"></div><button class="btn btn-primary" onclick="joinRoom()">Entrar</button><button class="btn btn-secondary" onclick="showScreen('menu')" style="max-width:320px;width:100%">Volver</button></div>
+<div id="waiting" class="screen"><div class="room-code-label">Compartí este código</div><div class="room-code-display" id="displayCode"></div><div class="players-list" id="waitingPlayers"></div><div class="waiting-text" id="waitingText">Esperando jugadores...</div><button class="btn btn-primary" id="btnStartGame" style="display:none" onclick="startGame()">Iniciar Juego</button></div>
+<div id="game" class="screen"><div class="game-header"><div><span class="question-counter" id="qCounter"></span><div class="question-source" id="qSource"></div></div><div class="scores-bar" id="scoresBar"></div></div><div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div><div class="question-card"><p class="question-text" id="questionText"></p></div><div class="options-grid" id="optionsGrid"></div><div class="answered-badge" id="answeredBadge" style="display:none"></div></div>
+<div id="results" class="screen"><div class="result-emoji" id="resEmoji"></div><div class="result-q" id="resQuestion"></div><div class="result-correct" id="resCorrect"></div><div class="leaderboard" id="leaderboard"></div></div>
+<div id="final" class="screen"><div class="crown">👑</div><div class="final-title">Ganadora!</div><div class="final-winner" id="finalWinner"></div><div class="leaderboard" id="finalBoard"></div><button class="btn btn-secondary" onclick="location.reload()">Volver al inicio</button></div>
+<script>
+const SUPABASE_URL='https://rsmphgyboarrtltmtllg.supabase.co';
+const SUPABASE_KEY='sb_publishable_ap3RhSi2di2OAbUf2_P_iQ_rl_t_OWj';
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+// 20 personajes: Armin, Meliodas, Tanjiro, Deku, Bakugou, Itadori, Gojo, Tokito, Hinata, Eren, Todoroki, Haru, Legoshi, Ciel, Naruto, Nagisa, Karma, Kurapika, Gon, Killua
+const CHARS=[
+{id:'c1',emoji:'📘',img:''},{id:'c2',emoji:'🐉',img:''},{id:'c3',emoji:'🌊',img:''},{id:'c4',emoji:'💚',img:''},
+{id:'c5',emoji:'💥',img:''},{id:'c6',emoji:'👊',img:''},{id:'c7',emoji:'🤍',img:''},{id:'c8',emoji:'🌙',img:''},
+{id:'c9',emoji:'🏐',img:''},{id:'c10',emoji:'⚔️',img:''},{id:'c11',emoji:'🔥',img:''},{id:'c12',emoji:'🐰',img:''},
+{id:'c13',emoji:'🐺',img:''},{id:'c14',emoji:'👁️',img:''},{id:'c15',emoji:'🍥',img:''},{id:'c16',emoji:'🔵',img:''},
+{id:'c17',emoji:'🔴',img:''},{id:'c18',emoji:'⛓️',img:''},{id:'c19',emoji:'🎣',img:''},{id:'c20',emoji:'⚡',img:''},
+];
+
+const MAL_IDS=[46494,72921,146156,117909,117911,163847,164471,151147,64769,40882,118489,165850,151138,12531,17,65645,71933,28,30,27];
+
+async function loadImages(){for(let i=0;i<MAL_IDS.length;i++){try{await new Promise(r=>setTimeout(r,350));const res=await fetch(`https://api.jikan.moe/v4/characters/${MAL_IDS[i]}`);if(res.ok){const data=await res.json();const url=data.data?.images?.jpg?.image_url;if(url&&!url.includes('apple-touch-icon')){CHARS[i].img=url;document.querySelectorAll(`[data-cid="${CHARS[i].id}"] img`).forEach(el=>{el.src=url;el.style.display='block'});document.querySelectorAll(`[data-cid="${CHARS[i].id}"] .ef`).forEach(el=>{el.style.display='none'})}}}catch(e){}}}
+loadImages();
+
+function av(charId,cls){const c=CHARS.find(ch=>ch.id===charId);if(!c)return`<div class="${cls}">?</div>`;if(c.img)return`<div class="${cls}" data-cid="${c.id}"><img src="${c.img}"><span class="ef" style="display:none">${c.emoji}</span></div>`;return`<div class="${cls}" data-cid="${c.id}"><img src="" style="display:none"><span class="ef">${c.emoji}</span></div>`;}
+
+const QUESTIONS=[
+// CAP 1 - ComunicaciÃ³n y comunicaciÃ³n publicitaria
+{q:"SegÃºn Billorou, la comunicaciÃ³n se define como:",opts:["Un proceso de transferencia de informaciÃ³n","Un proceso dinÃ¡mico y transaccional mediante el cual un emisor transmite mensajes significativos a un receptor con fines persuasivos","El intercambio de datos entre dos personas","La difusiÃ³n masiva de contenidos"],correct:1,src:"Cap 1"},
+{q:"Para AristÃ³teles, la retÃ³rica es:",opts:["El arte de escribir discursos polÃ­ticos","La bÃºsqueda de todos los medios de persuasiÃ³n que tenemos a nuestro alcance","Una tÃ©cnica de comunicaciÃ³n comercial","El estudio de los signos lingÃ¼Ã­sticos"],correct:1,src:"Cap 1"},
+{q:"Claude Shannon define la comunicaciÃ³n como:",opts:["Un proceso dinÃ¡mico e interactivo","Un proceso de transferencia de informaciÃ³n","El flujo de mensajes","La modificaciÃ³n de conductas"],correct:1,src:"Cap 1"},
+{q:"Carl I. Hovland sostiene que la comunicaciÃ³n es:",opts:["El intercambio de informaciÃ³n entre personas","El proceso mediante el cual un ente transmite estÃ­mulos para modificar la conducta de otros","Un sistema de cÃ³digos compartidos","La retroalimentaciÃ³n entre emisor y receptor"],correct:1,src:"Cap 1"},
+{q:"David K. Berlo introduce la idea de que la comunicaciÃ³n es:",opts:["Un proceso estÃ¡tico y lineal","Un proceso dinÃ¡mico e interactivo","Solo transferencia de datos","Un acto individual"],correct:1,src:"Cap 1"},
+{q:"SegÃºn Billorou, la comunicaciÃ³n se caracteriza por ser transaccional, lo que significa:",opts:["Que solo el emisor participa","Que emisor y receptor se influyen mutuamente al enviar y recibir mensajes","Que no requiere respuesta","Que es unidireccional"],correct:1,src:"Cap 1"},
+{q:"Los tres componentes de un mensaje segÃºn Billorou son:",opts:["Emisor, receptor y canal","Contenido, cÃ³digo y contexto","InformaciÃ³n, actitud y conocimiento","Forma, fondo y estilo"],correct:1,src:"Cap 1"},
+{q:"El contexto cercano de un mensaje estÃ¡ formado por:",opts:["El lugar fÃ­sico donde se recibe el mensaje","Todo aquello que rodea al mensaje en el medio o canal que lo transmite","Las caracterÃ­sticas del receptor","La intenciÃ³n del emisor"],correct:1,src:"Cap 1"},
+{q:"El contexto ambiental se refiere a:",opts:["El contenido del mensaje","El cÃ³digo utilizado","Todo aquello que rodea al receptor en el momento de recibir el mensaje","La forma del aviso publicitario"],correct:1,src:"Cap 1"},
+{q:"SegÃºn Billorou, para que exista comunicaciÃ³n debe existir necesariamente:",opts:["Un medio masivo","Una respuesta del receptor al emisor","Un cÃ³digo secreto","Un canal tÃ©cnico"],correct:1,src:"Cap 1"},
+{q:"Los ruidos de concepciÃ³n se producen cuando:",opts:["Hay interferencias fÃ­sicas en el canal","El emisor introduce en el mensaje conceptos o formas no asimilables por el receptor","El receptor no tiene interÃ©s","El medio falla tÃ©cnicamente"],correct:1,src:"Cap 1"},
+{q:"Los ruidos de propagaciÃ³n tienen su origen en:",opts:["Errores conceptuales del emisor","Perturbaciones del sistema de transmisiÃ³n al emitir el mensaje","Problemas de asimilaciÃ³n del receptor","La falta de retroalimentaciÃ³n"],correct:1,src:"Cap 1"},
+{q:"Los ruidos de comprensiÃ³n se originan en:",opts:["Errores del emisor al concebir el mensaje","Perturbaciones del sistema cuando el mensaje es recibido","La falta de cÃ³digo compartido","El contexto ambiental inadecuado"],correct:1,src:"Cap 1"},
+{q:"Los ruidos de asimilaciÃ³n se producen en:",opts:["El canal de comunicaciÃ³n","El emisor al elaborar el mensaje","El receptor como consecuencia de la recepciÃ³n del mensaje","Los medios de difusiÃ³n"],correct:1,src:"Cap 1"},
+{q:"En el modelo de comunicaciÃ³n publicitaria, el emisor es doble. Los dos tÃ©rminos son:",opts:["El medio y la audiencia","El emisor interesado (anunciante) y el emisor tÃ©cnico (agencia)","El redactor y el visualizador","El director creativo y el contacto"],correct:1,src:"Cap 1"},
+{q:"El emisor interesado (empresa anunciante) tiene como funciones:",opts:["Crear los mensajes publicitarios","Formular polÃ­ticas, determinar necesidades y fijar objetivos de comunicaciÃ³n","Comprar espacios en los medios","Producir las piezas tÃ©cnicas"],correct:1,src:"Cap 1"},
+{q:"La finalidad del emisor tÃ©cnico es:",opts:["Fijar los objetivos comerciales","Aumentar la fidelidad del sistema eliminando o reduciendo los ruidos","Determinar el presupuesto publicitario","Seleccionar los canales de distribuciÃ³n"],correct:1,src:"Cap 1"},
+{q:"La inferencia en comunicaciÃ³n publicitaria ocurre cuando:",opts:["El receptor no recibe el mensaje","El receptor decodifica correctamente pero supone un propÃ³sito oculto distinto al manifiesto","El emisor miente deliberadamente","El canal distorsiona el mensaje"],correct:1,src:"Cap 1"},
+{q:"Los tres componentes de un objetivo de comunicaciÃ³n correctamente enunciado son:",opts:["Mensaje, medio y audiencia","La intenciÃ³n, la medida y el plazo","Emisor, receptor y canal","Creatividad, producciÃ³n y medios"],correct:1,src:"Cap 1"},
+{q:"La estrategia de comunicaciÃ³n se define como:",opts:["Un presupuesto publicitario detallado","Un plan coherente que establece cursos de acciÃ³n para lograr objetivos predeterminados","La selecciÃ³n de medios de difusiÃ³n","El diseÃ±o de un aviso publicitario"],correct:1,src:"Cap 1"},
+{q:"Para determinar un objetivo publicitario se parte del anÃ¡lisis de tres parÃ¡metros:",opts:["Creatividad, producciÃ³n y medios","SituaciÃ³n actual, fuerzas antagÃ³nicas y fuerzas propias","Emisor, mensaje y receptor","Costo, tiempo y calidad"],correct:1,src:"Cap 1"},
+{q:"SegÃºn Billorou, los cÃ³digos icÃ³nicos son aquellos cuyos signos son:",opts:["Palabras escritas","Sonidos","ImÃ¡genes","Colores"],correct:2,src:"Cap 1"},
+{q:"Los cÃ³digos cromÃ¡ticos emplean como forma de expresiÃ³n:",opts:["El sonido","La palabra","El color","Las imÃ¡genes en movimiento"],correct:2,src:"Cap 1"},
+// CAP 2 - La publicidad y su Ã¡mbito
+{q:"Para Billorou, publicidad es:",opts:["Todo esfuerzo tendiente a crear un convencimiento","La tÃ©cnica de la comunicaciÃ³n mÃºltiple que utiliza medios de difusiÃ³n para obtener objetivos comerciales predeterminados","El sustituto rÃ¡pido de las conversaciones personales con el consumidor","Una forma de propaganda con fines comerciales"],correct:1,src:"Cap 2"},
+{q:"SegÃºn Billorou, la diferencia fundamental entre publicidad y propaganda es:",opts:["La publicidad es gratis y la propaganda es paga","La publicidad tiene objetivos comerciales y la propaganda tiene objetivos ideolÃ³gicos, polÃ­ticos o religiosos","No hay diferencia","La propaganda usa medios masivos y la publicidad no"],correct:1,src:"Cap 2"},
+{q:"SegÃºn Billorou, los cuatro conceptos estrechamente relacionados son:",opts:["Producto, precio, plaza, promociÃ³n","EconomÃ­a, empresa, marketing, publicidad","Emisor, mensaje, canal, receptor","Creatividad, producciÃ³n, medios, investigaciÃ³n"],correct:1,src:"Cap 2"},
+{q:"En la jerarquÃ­a de objetivos, el objetivo de empresa se traduce en:",opts:["Un objetivo publicitario","Un objetivo de marketing que luego se traduce en objetivo publicitario","Un objetivo de producciÃ³n exclusivamente","Un objetivo financiero"],correct:1,src:"Cap 2"},
+{q:"El objetivo publicitario sirve para:",opts:["Aumentar directamente las ventas","Subordinar la acciÃ³n publicitaria al marketing, dar independencia, determinar un fin, facilitar la mediciÃ³n, determinar presupuesto, condicionar la acciÃ³n y ser instrumento rector","Reemplazar al objetivo de empresa","Definir el precio del producto"],correct:1,src:"Cap 2"},
+{q:"Para Billorou, la publicidad utiliza medios de difusiÃ³n. Sin estos medios:",opts:["La publicidad sigue existiendo","No existe la publicidad","La comunicaciÃ³n es mÃ¡s eficiente","Se reduce el presupuesto"],correct:1,src:"Cap 2"},
+{q:"La publicidad acciona sobre:",opts:["Los precios del mercado","La actitud de las personas sometidas a su acciÃ³n","Los canales de distribuciÃ³n","La producciÃ³n de la empresa"],correct:1,src:"Cap 2"},
+{q:"SegÃºn Billorou, la audiencia es 'mÃºltiple' cuando:",opts:["Se conoce la identidad de cada receptor","Un elevado nÃºmero de personas reciben la comunicaciÃ³n simultÃ¡neamente","Solo una persona recibe el mensaje","El emisor selecciona individualmente a cada receptor"],correct:1,src:"Cap 2"},
+{q:"Un canal es 'directo' cuando:",opts:["El mensaje es reproducido por un medio de comunicaciÃ³n","El mensaje llega al receptor tal como fue emitido, sin ser reproducido por un medio","Es encubierto","Es gratuito"],correct:1,src:"Cap 2"},
+{q:"Se dice que la comunicaciÃ³n es 'onerosa' cuando:",opts:["Es muy efectiva","La emisiÃ³n del mensaje requiere un pago","Llega a mucha audiencia","El receptor debe pagar"],correct:1,src:"Cap 2"},
+// CAP 3 - El emisor interesado: la empresa anunciante
+{q:"SegÃºn Billorou, lo fundamental en toda empresa es que:",opts:["Tenga un gran presupuesto publicitario","Debe existir un profesional publicitario capacitado para manejar la actividad publicitaria con eficiencia","Haga publicidad en televisiÃ³n","Contrate la agencia mÃ¡s cara"],correct:1,src:"Cap 3"},
+{q:"El Ã¡rea de publicidad de la empresa debe asegurar:",opts:["Solo la creatividad de los mensajes","Unidad, coherencia y conducciÃ³n en la comunicaciÃ³n publicitaria","La compra de medios exclusivamente","El diseÃ±o de los envases"],correct:1,src:"Cap 3"},
+{q:"Las funciones del Ã¡rea de publicidad se dividen en:",opts:["Creativas y administrativas","TÃ©cnicas (direcciÃ³n, coordinaciÃ³n y producciÃ³n) y administrativas (control de emisiÃ³n e inversiÃ³n)","Internas y externas solamente","Financieras y operativas"],correct:1,src:"Cap 3"},
+{q:"Las funciones tÃ©cnicas de direcciÃ³n incluyen:",opts:["Solo la selecciÃ³n de la agencia","AnÃ¡lisis de necesidades, preparaciÃ³n del plan general, determinaciÃ³n del presupuesto, planificaciÃ³n de campaÃ±as, polÃ­ticas de comunicaciÃ³n y anÃ¡lisis de la competencia","Ãšnicamente el control de la inversiÃ³n","La producciÃ³n de material publicitario"],correct:1,src:"Cap 3"},
+{q:"Un 'House organ' es:",opts:["Un instrumento musical usado en jingles","Un periÃ³dico distribuido por una empresa entre sus empleados, personal de venta y clientes","Un tipo de aviso radial","Una agencia de publicidad interna"],correct:1,src:"Cap 3"},
+{q:"Los tres grandes grupos de mÃ©todos para determinar el presupuesto publicitario son:",opts:["Creativos, productivos y administrativos","Arbitrarios, de asignaciÃ³n lÃ³gica y de asignaciÃ³n tÃ©cnica","Por porcentaje, por competencia y por intuiciÃ³n","Fijos, variables y mixtos"],correct:1,src:"Cap 3"},
+{q:"El principal inconveniente del mÃ©todo de 'porcentaje sobre ventas realizadas' es que:",opts:["Es muy complejo de calcular","Establece a priori que la publicidad es consecuencia de las ventas cuando en realidad deberÃ­a influir sobre ventas futuras","Requiere muchos profesionales","No se puede medir"],correct:1,src:"Cap 3"},
+{q:"El mÃ©todo de asignaciÃ³n lÃ³gica se diferencia de los arbitrarios en que:",opts:["Usa solo intuiciÃ³n","Los factores mercadolÃ³gicos tienen preponderancia sobre los econÃ³micos; los financieros actÃºan una vez establecido el presupuesto","Se basa exclusivamente en las ventas pasadas","Copia a la competencia"],correct:1,src:"Cap 3"},
+{q:"El mÃ©todo de selecciÃ³n de agencia 'por licitaciÃ³n' tiene como principal desventaja que:",opts:["Es muy econÃ³mico","Se pide trabajo profesional gratis a varias agencias y estÃ¡ prohibido por el CÃ³digo de Ã‰tica","Es rÃ¡pido","Garantiza la mejor creatividad"],correct:1,src:"Cap 3"},
+{q:"Al seleccionar una agencia, el criterio no debe ser la mejor calidad al precio mÃ¡s razonable, sino:",opts:["La agencia mÃ¡s barata","Lograr un servicio eficiente al nivel de eficiencia que la empresa necesita y debe exigir","La agencia mÃ¡s grande del mercado","La que tenga mÃ¡s premios creativos"],correct:1,src:"Cap 3"},
+{q:"La relaciÃ³n empresa-agencia tiene tres componentes:",opts:["Creativo, productivo y financiero","Profesional, comercial y personal","Legal, tÃ©cnico y artÃ­stico","Interno, externo y administrativo"],correct:1,src:"Cap 3"},
+{q:"La figura del Gerente de Comunicaciones surge porque:",opts:["Las empresas quieren gastar menos","Ya no es suficiente que la empresa sea conocida por lo que hace; ahora debe ser conocida por lo que es","Los medios lo exigen","Las agencias lo solicitan"],correct:1,src:"Cap 3"},
+{q:"SegÃºn Printer's Ink, NO deben incluirse en la cuenta 'publicidad':",opts:["InserciÃ³n de avisos en cualquier medio","Muestras gratis, donaciones a entidades de beneficencia, folletos de instrucciones, papelerÃ­a y listas de precios","CatÃ¡logos y folletos","Comisiones a las agencias"],correct:1,src:"Cap 3"},
+// CAP 4 - El emisor tÃ©cnico: la agencia de publicidad
+{q:"SegÃºn Billorou, la agencia de publicidad es:",opts:["Un departamento interno de la empresa","Una empresa de servicios tÃ©cnicos profesionales que actÃºa por intermediaciÃ³n entre la empresa anunciante y la empresa medio","Un medio de comunicaciÃ³n masivo","Una consultora de marketing"],correct:1,src:"Cap 4"},
+{q:"En el modelo de comunicaciÃ³n publicitaria, los mensajes cumplen el ciclo:",opts:["CreaciÃ³n, producciÃ³n, control","Necesidad (anunciante), creaciÃ³n y planificaciÃ³n (agencia), difusiÃ³n (medio), recepciÃ³n (audiencia)","Briefing, estrategia, ejecuciÃ³n","InvestigaciÃ³n, desarrollo, lanzamiento"],correct:1,src:"Cap 4"},
+{q:"Las tres Ã¡reas bÃ¡sicas de acciÃ³n de toda agencia de publicidad son:",opts:["Creatividad, investigaciÃ³n y ventas","Servicio externo, servicio interno y administraciÃ³n","DirecciÃ³n, producciÃ³n y finanzas","Cuentas, medios y legal"],correct:1,src:"Cap 4"},
+{q:"El sector de Servicio Externo (Servicio al Cliente) tiene como funciÃ³n:",opts:["Crear los mensajes publicitarios","Mantener relaciones tÃ©cnico-profesionales con los anunciantes para que sus necesidades de comunicaciÃ³n obtengan soluciÃ³n a travÃ©s de la agencia","Comprar espacios en los medios","Administrar las finanzas de la agencia"],correct:1,src:"Cap 4"},
+{q:"Las tres Ã¡reas de trabajo del Servicio Interno son:",opts:["InvestigaciÃ³n, marketing y ventas","CreaciÃ³n, ProducciÃ³n y PlanificaciÃ³n y Medios","Legal, financiero y recursos humanos","Cuentas, trÃ¡fico y coordinaciÃ³n"],correct:1,src:"Cap 4"},
+{q:"El Ã¡rea de CreaciÃ³n de la agencia se vale de:",opts:["Solo elementos escritos","Elementos visuales (formas, espacios, colores), elementos audibles (palabras, mÃºsica, sonidos) y elementos visuales y audibles","Solo elementos audiovisuales","Ãšnicamente fotografÃ­as"],correct:1,src:"Cap 4"},
+{q:"Los equipos creativos estÃ¡n compuestos bÃ¡sicamente por:",opts:["Director de arte y fotÃ³grafo","Un Redactor y un Visualizador (Bocetista o DiseÃ±ador)","Un director creativo y un productor","Un investigador y un planificador"],correct:1,src:"Cap 4"},
+{q:"La funciÃ³n del Ã¡rea de ProducciÃ³n es:",opts:["Crear los mensajes","Transformar una idea creativa en un elemento tÃ©cnico capaz de reproducirla sin modificarla, alterarla o desvirtuarla","Planificar los medios","Atender al cliente"],correct:1,src:"Cap 4"},
+{q:"El Planificador en el Ã¡rea de Medios es responsable de:",opts:["La creaciÃ³n de los mensajes","Las estrategias empleadas en la campaÃ±a y los planes de difusiÃ³n en los distintos medios para que configuren un plan general coherente y eficaz","La producciÃ³n de materiales","La administraciÃ³n financiera"],correct:1,src:"Cap 4"},
+{q:"La ComisiÃ³n de Agencia es generalmente del:",opts:["5% de la tarifa","10% de la tarifa","15% del precio indicado en la tarifa","20% de la tarifa"],correct:2,src:"Cap 4"},
+{q:"El Servicio de Agencia (17,65%) remunera a la agencia por:",opts:["Los costos de producciÃ³n","Su tarea profesional de creaciÃ³n de mensajes y planificaciÃ³n de su difusiÃ³n a travÃ©s de medios","La compra de materiales","Los viÃ¡ticos de sus empleados"],correct:1,src:"Cap 4"},
+{q:"La rentabilidad de las agencias en Argentina oscila entre:",opts:["15% y 20%","10% y 12%","6% y 8% de su inversiÃ³n anual","1% y 2%"],correct:2,src:"Cap 4"},
+{q:"La principal crÃ­tica al sistema del 17,65% es que:",opts:["Es muy bajo para las agencias","Al aumentar la inversiÃ³n del cliente aumentan las ganancias de la agencia, incentivando a aumentar inversiones","No permite medir resultados","Es ilegal en algunos paÃ­ses"],correct:1,src:"Cap 4"},
+{q:"El sistema de Honorarios Fijos tiene como principal ventaja:",opts:["Estimula a la agencia a invertir mÃ¡s","Desvincula los honorarios de la agencia del monto de la inversiÃ³n","Es el mÃ¡s fÃ¡cil de calcular","Garantiza ganancias mÃ¡ximas"],correct:1,src:"Cap 4"},
+{q:"El sistema de ParticipaciÃ³n en las Utilidades tiene como desventaja para la agencia:",opts:["Es demasiado rentable","La agencia participa de un negocio sin tener acceso a todos sus controles, como los otros factores de marketing","Es ilegal","No se puede implementar"],correct:1,src:"Cap 4"},
+{q:"Las agencias de publicidad se originaron histÃ³ricamente como:",opts:["Departamentos de marketing de las empresas","Concesionarios de los espacios publicitarios de los diarios, que se separaron de los periÃ³dicos","Estudios de diseÃ±o grÃ¡fico","Consultoras de relaciones pÃºblicas"],correct:1,src:"Cap 4"},
+{q:"Una agencia de publicidad independiente se caracteriza por:",opts:["Depender de una empresa anunciante","No tener dependencia estructural, organizativa o administrativa de una empresa o grupo de empresas","Ser gratuita para el anunciante","Trabajar solo con un cliente"],correct:1,src:"Cap 4"},
+{q:"Una agencia de publicidad dependiente (cautiva) nace generalmente por:",opts:["Necesidad de mejor servicio","Necesidad de reducir costos del servicio, no de mejorarlo","Exigencia legal","ImposiciÃ³n de los medios"],correct:1,src:"Cap 4"},
+{q:"La agencia organizada horizontalmente significa que:",opts:["Tiene pocos niveles jerÃ¡rquicos","Existen equipos que realizan iguales tareas tÃ©cnicas pero para distintos anunciantes","No tiene estructura definida","Solo trabaja con medios digitales"],correct:1,src:"Cap 4"},
+{q:"El Ã¡rea de CoordinaciÃ³n (TrÃ¡fico) en la agencia se encarga de:",opts:["La creaciÃ³n de mensajes","Controlar tiempos de ejecuciÃ³n, plazos de entrega y llevar constancia del movimiento de trabajos dentro y fuera de la agencia","La compra de medios","La atenciÃ³n al cliente"],correct:1,src:"Cap 4"},
+{q:"SegÃºn Billorou, en la relaciÃ³n agencia-medio, cuando la agencia negocia no debe olvidar que:",opts:["Solo importa el beneficio de la agencia","Se trata de un negocio para tres: el anunciante, la agencia y el medio","El medio siempre tiene razÃ³n","Solo importa el precio mÃ¡s bajo"],correct:1,src:"Cap 4"},
+{q:"Los Costos de ProducciÃ³n que se facturan al anunciante son:",opts:["Los honorarios de la agencia","Los costos netos necesarios para realizar originales de avisos, pelÃ­culas, cintas para jingles y cualquier pieza tÃ©cnica indispensable","La comisiÃ³n del 15%","Los sueldos de los creativos"],correct:1,src:"Cap 4"},
+{q:"El 'canje' como sistema de remuneraciÃ³n consiste en:",opts:["Intercambiar creativos entre agencias","Remunerar a la agencia entregÃ¡ndole productos o servicios de la empresa en vez de dinero","Cambiar de agencia periÃ³dicamente","Intercambiar espacios entre medios"],correct:1,src:"Cap 4"},
+];
+
+let me={id:crypto.randomUUID(),name:'',charId:'',isHost:false};let room={code:'',status:'waiting',currentQuestion:0};let playersData=[];let selectedChar=null;let timerInterval=null;let myAnswer=-1;let questionStartTime=0;
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function showCreate(){showScreen('create');renderCharsIn('hostChars')}
+function showJoin(){showScreen('join');renderCharsIn('joinChars')}
+function renderCharsIn(cid){const grid=document.getElementById(cid);grid.innerHTML=CHARS.map(c=>{const content=c.img?`<img src="${c.img}"><span class="ef" style="display:none">${c.emoji}</span>`:`<img src="" style="display:none"><span class="ef">${c.emoji}</span>`;return`<div class="char-option" data-id="${c.id}" onclick="pickChar('${c.id}','${cid}')"><div class="char-avatar" data-cid="${c.id}">${content}</div></div>`;}).join('')}
+function pickChar(id,cid){selectedChar=id;document.querySelectorAll(`#${cid} .char-option`).forEach(el=>el.classList.toggle('selected',el.dataset.id===id))}
+function genCode(){const ch='ABCDEFGHJKLMNPQRSTUVWXYZ';let c='';for(let i=0;i<4;i++)c+=ch[Math.floor(Math.random()*ch.length)];return c}
+async function createRoom(){const name=document.getElementById('hostName').value.trim();if(!name||!selectedChar)return alert('Poné tu nombre y elegí un avatar');me.name=name;me.charId=selectedChar;me.isHost=true;room.code=genCode();await sb.from('rooms').insert({code:room.code,host_id:me.id,status:'waiting',current_question:0});await sb.from('players').insert({id:me.id,room_code:room.code,name:me.name,character_id:me.charId,score:0});showScreen('waiting');document.getElementById('displayCode').textContent=room.code;document.getElementById('btnStartGame').style.display='block';subscribeToRoom()}
+async function joinRoom(){const code=document.getElementById('joinCode').value.trim().toUpperCase();const name=document.getElementById('joinName').value.trim();if(!code||!name||!selectedChar)return alert('Completá todo');const{data:r}=await sb.from('rooms').select().eq('code',code).single();if(!r)return alert('Sala no encontrada');if(r.status!=='waiting')return alert('El juego ya empezó');me.name=name;me.charId=selectedChar;me.isHost=false;room.code=code;await sb.from('players').insert({id:me.id,room_code:room.code,name:me.name,character_id:me.charId,score:0});showScreen('waiting');document.getElementById('displayCode').textContent=room.code;subscribeToRoom()}
+function subscribeToRoom(){sb.channel('p-'+room.code).on('postgres_changes',{event:'*',schema:'public',table:'players',filter:`room_code=eq.${room.code}`},()=>refreshPlayers()).subscribe();sb.channel('r-'+room.code).on('postgres_changes',{event:'UPDATE',schema:'public',table:'rooms',filter:`code=eq.${room.code}`},(pl)=>{const r=pl.new;room.status=r.status;room.currentQuestion=r.current_question;if(r.status==='playing')onNewQuestion();if(r.status==='showing_results')onShowResults();if(r.status==='finished')onFinished()}).subscribe();refreshPlayers()}
+async function refreshPlayers(){const{data}=await sb.from('players').select().eq('room_code',room.code);playersData=data||[];renderWP()}
+function renderWP(){document.getElementById('waitingPlayers').innerHTML=playersData.map(p=>`<div class="player-row">${av(p.character_id,'player-avatar')}<span class="pr-name">${p.name}</span>${p.id===me.id?'<span class="pr-host">Vos</span>':''}</div>`).join('');document.getElementById('waitingText').textContent=`${playersData.length}/5 jugadores`}
+async function startGame(){if(playersData.length<2)return alert('Mínimo 2');await sb.from('rooms').update({status:'playing',current_question:0}).eq('code',room.code)}
+function onNewQuestion(){myAnswer=-1;showScreen('game');const q=QUESTIONS[room.currentQuestion];document.getElementById('qCounter').textContent=`Pregunta ${room.currentQuestion+1} / ${QUESTIONS.length}`;document.getElementById('qSource').textContent=`📚 ${q.src}`;document.getElementById('questionText').textContent=q.q;document.getElementById('scoresBar').innerHTML=playersData.sort((a,b)=>b.score-a.score).map(p=>`<div class="score-chip">${av(p.character_id,'sc-avatar')}<span class="sc-pts">${p.score}</span></div>`).join('');document.getElementById('optionsGrid').innerHTML=q.opts.map((opt,i)=>`<button class="option-btn" onclick="answer(${i})">${opt}</button>`).join('');document.getElementById('answeredBadge').style.display='none';questionStartTime=Date.now();const fill=document.getElementById('timerFill');fill.style.transition='none';fill.style.width='100%';fill.classList.remove('danger');setTimeout(()=>{fill.style.transition='width 20s linear';fill.style.width='0%'},50);clearInterval(timerInterval);let tl=20;timerInterval=setInterval(()=>{tl--;if(tl<=5)fill.classList.add('danger');if(tl<=0){clearInterval(timerInterval);if(myAnswer===-1)answer(-1)}},1000)}
+async function answer(idx){if(myAnswer!==-1)return;myAnswer=idx;clearInterval(timerInterval);document.querySelectorAll('.option-btn').forEach((b,i)=>{b.classList.add('disabled');if(i===idx)b.classList.add('mine')});document.getElementById('answeredBadge').style.display='block';document.getElementById('answeredBadge').textContent='✓ Respuesta enviada, esperando...';const q=QUESTIONS[room.currentQuestion];const isCorrect=idx===q.correct;const elapsed=(Date.now()-questionStartTime)/1000;const timeBonus=Math.max(0,Math.round((20-elapsed)*10));const points=isCorrect?100+timeBonus:0;await sb.from('players').update({last_answer:idx,score:(playersData.find(p=>p.id===me.id)?.score||0)+points,answered_at:new Date().toISOString()}).eq('id',me.id);if(me.isHost)checkAll()}
+async function checkAll(){let a=0;const ck=async()=>{const{data}=await sb.from('players').select().eq('room_code',room.code);if(data.every(p=>p.last_answer!==-1&&p.last_answer!==null)||a>22){await sb.from('rooms').update({status:'showing_results'}).eq('code',room.code)}else{a++;setTimeout(ck,1000)}};setTimeout(ck,2000)}
+async function onShowResults(){await refreshPlayers();showScreen('results');const q=QUESTIONS[room.currentQuestion];const myP=playersData.find(p=>p.id===me.id);const correct=myP&&myP.last_answer===q.correct;document.getElementById('resEmoji').textContent=correct?'🎉':'😵';document.getElementById('resQuestion').textContent=q.q;document.getElementById('resCorrect').textContent=`✓ ${q.opts[q.correct]}`;const sorted=[...playersData].sort((a,b)=>b.score-a.score);document.getElementById('leaderboard').innerHTML=sorted.map((p,i)=>`<div class="lb-row"><span class="lb-rank">${i===0?'👑':i+1}</span>${av(p.character_id,'player-avatar')}<span class="lb-name">${p.name}</span><span class="lb-pts">${p.score}</span>${p.last_answer===q.correct?'<span class="lb-delta">✓</span>':''}</div>`).join('');if(me.isHost){setTimeout(async()=>{const next=room.currentQuestion+1;if(next>=QUESTIONS.length){await sb.from('rooms').update({status:'finished'}).eq('code',room.code)}else{for(const p of playersData){await sb.from('players').update({last_answer:-1,answered_at:null}).eq('id',p.id)}await sb.from('rooms').update({status:'playing',current_question:next}).eq('code',room.code)}},4000)}}
+async function onFinished(){await refreshPlayers();showScreen('final');const sorted=[...playersData].sort((a,b)=>b.score-a.score);const w=sorted[0];document.getElementById('finalWinner').innerHTML=`${av(w.character_id,'player-avatar-lg')}<span>${w.name} con ${w.score} pts</span>`;document.getElementById('finalBoard').innerHTML=sorted.map((p,i)=>`<div class="lb-row"><span class="lb-rank">${i===0?'👑':i+1}</span>${av(p.character_id,'player-avatar')}<span class="lb-name">${p.name}</span><span class="lb-pts">${p.score}</span></div>`).join('')}
+</script>
+</body>
+</html>
